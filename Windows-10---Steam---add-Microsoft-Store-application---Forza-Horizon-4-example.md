@@ -1,4 +1,4 @@
-There are many tutorials how to add any application to the Steam client. Here I will summarize steps that worked for me, and it should for most of the apps. This is an easy version how to identify and setup it (not for programmers).
+There are many tutorials how to add any application to the Steam client. Here I will summarize steps that worked for me, and it should for most of the apps. This is an easy version how to identify and setup it (not for programmers). You may need to manually hit enter after application closes to return to the steam client.
 
 Here I will use Forza Horizon 4 game as an example.
 
@@ -41,7 +41,7 @@ Important notes:
 * "Microsoft.SunriseBaseGame*" can be changed to any other application
 * This example assumes that there is only one starting point in the application, there are rare cases where there are multiple of those (not covered by this article).
 
-# 1. Create batch file
+# 2. Create batch file
 1. On disk create text file
 1. Name it with an extension of ".bat", i.e. file name would be `start_fh4.bat`
 1. In the notepad you need to enter following lines, save it and close it:
@@ -63,7 +63,7 @@ Important notes:
     * Last string is a path to the shell application Folder (system folder alias), and starting string that we have from previous point
 * Command "pause" is required to keep window open (Steam step)
 
-# 1. Registering your application in Steam
+# 3. Registering your application in Steam
 1. Open Steam
 1. Select on "Add non-Steam game..." (place and navigation to this menu differs version to version of Steam client)
 1. On the new window, select "Browse"
@@ -79,3 +79,25 @@ Important notes:
     * First one (name): to what ever you want, i.e. Start Forza Horizon 4
     * You can change the icon (must be from .exe file)
     * Click on advanced and in the new window type /K and path_to_the_batch_file, for example `/K "D:\FH4\forza.bat"`
+
+# 4. Known Issues
+## 1. Controllers not working properly on SteamLink
+
+After you start your game you may need to reconnect controller to the PC rather than using connected to the SteamLink or use separate ones (i.e. Wheel connected to PC and controller to the SteamLink).
+
+## 2. High-resolution screen and SteamLink performance issues
+
+When your game setups graphics mode differently to the Steam games, then you may identify performance lag (i.e. high quality, 4K image is being sent to the SteamLink instead of tailored down). Workaround for it is to change the screen resolution before you start you application and change it back after game ends. To use that you can tune your script, example using QRES (links: [Binary](https://www.softpedia.com/get/Multimedia/Video/Other-VIDEO-Tools/QRes.shtml)  [Sources](https://sourceforge.net/projects/qres/files/latest/download)) application below.
+
+`echo off`
+
+`cls`
+
+`qres /x:1920 /y:1080`
+
+`cmd /r start "" "shell:appsFolder\Microsoft.SunriseBaseGame_8wekyb3d8bbwe!SunriseReleaseFinal"`
+
+`pause`
+
+`qres /x:3000 /y:2000`
+
