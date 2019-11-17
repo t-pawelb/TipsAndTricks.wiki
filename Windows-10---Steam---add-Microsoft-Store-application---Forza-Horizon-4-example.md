@@ -1,4 +1,4 @@
-There are many tutorials how to add any application to the Steam client. Here I will summarize steps that worked for me, and it should for most of the apps. This is an easy version how to identify and setup it (not for programmers). You may need to manually hit enter after application closes to return to the steam client.
+There are many tutorials how to add any application to the Steam client. Here I will summarize steps that worked for me, and it should for most of the Microsoft Store apps. This is an easy version how to identify and setup it (not for programmers). You may need to manually hit enter after application closes to return to the steam client.
 
 Here I will use Forza Horizon 4 game as an example.
 
@@ -56,7 +56,7 @@ Important notes:
 
 Important notes:
 * First line contains `echo off` turns off command print (results are still visible)
-* Second line contains `cls` that clears the screen
+* Second line contains `cls` that clears the screen (just nice to have)
 * Third line runs another command line:
     * Switch "/r" closes this command after evaluation of the other command, otherwise process would hang in the inner command
     * "start" standard windows command to run different applications
@@ -64,8 +64,8 @@ Important notes:
 * Command "pause" is required to keep window open (Steam step)
 
 # 3. Registering your application in Steam
-1. Open Steam
-1. Select on "Add non-Steam game..." (place and navigation to this menu differs version to version of Steam client)
+1. Open the Steam client
+1. Select on "Add non-Steam game..." (place and navigation to this menu differs a version to version of the Steam client)
 1. On the new window, select "Browse"
 1. On the new window:
 
