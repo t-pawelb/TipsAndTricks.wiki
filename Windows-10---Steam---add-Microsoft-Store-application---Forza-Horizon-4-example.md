@@ -10,7 +10,7 @@ Here I will use Forza Horizon 4 game as an example.
 
 That should bring your Menu folder with various apps and files listed in the Windows Explorer window.
 
-## 2. Create shortcut (you can remove it later on)
+## 2. Create shortcut (you can remove it later)
 1. Choose your application (Forza Horizon 4 in my case)
 1. Right click on it
 1. From context menu choose "create shortcut"
@@ -30,9 +30,9 @@ In my case it is something that starts with "Microsoft.SunriseBaseGame..."
 1. Type
 `powershell`
 1. Press enter
-1. In new (blue) window type:
+1. In new (blue) window type following command:
  `Get-AppxPackage -Name "Microsoft.SunriseBaseGame*" | Select {$_.PackageFamilyName  + "!" + (Get-AppxPackageManifest $_).Package.Applications.Application.Id }`
-1. Press enter and copy last line returned, in my case it is:
+1. Press enter and copy last line returned by the command, in my case it is:
 `Microsoft.SunriseBaseGame_8wekyb3d8bbwe!SunriseReleaseFinal`
 
 Important notes:
